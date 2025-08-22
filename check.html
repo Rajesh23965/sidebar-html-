@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multilevel Sidebar Menu</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+    }
+
+    /* Sidebar styling */
+    .sidebar {
+      width: 250px;
+      height: 100vh;
+      background: #2c3e50;
+      color: #ecf0f1;
+      overflow-y: auto;
+      position: fixed;
+      transition: all 0.3s;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar li {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 12px 20px;
+      color: #ecf0f1;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .sidebar a:hover {
+      background: #34495e;
+    }
+
+    /* Submenu */
+    .submenu {
+      max-height: 0;
+      overflow: hidden;
+      background: #34495e;
+      transition: max-height 0.3s ease;
+    }
+
+    .submenu a {
+      padding-left: 40px;
+      background: #3b4b5c;
+    }
+
+    /* Nested submenu */
+    .submenu .submenu {
+      background: #3f5873;
+    }
+
+    .submenu a {
+      padding-left: 60px;
+    }
+
+    .active>.submenu {
+      max-height: 500px;
+      /* big enough to fit content */
+    }
+
+    .caret::after {
+      content: "▼";
+      float: right;
+      transition: transform 0.3s;
+    }
+
+    .active>a .caret::after {
+      transform: rotate(-90deg);
+    }
+
+    /* Main content */
+    .content {
+      margin-left: 250px;
+      padding: 20px;
+      flex: 1;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sidebar">
+    <ul>
+      <li>
+        <a class="caret">Dashboard</a>
+        <ul class="submenu">
+          <li><a href="#">Overview</a></li>
+          <li><a href="#">Stats</a></li>
+        </ul>
+      </li>
+      <li>
+        <a class="caret">Pages</a>
+        <ul class="submenu">
+          <li><a href="#">About</a></li>
+          <li>
+            <a class="caret">Services</a>
+            <ul class="submenu">
+              <li><a href="#">Web Design</a></li>
+              <li><a href="#">App Development</a></li>
+              <li>
+                <a class="caret">More</a>
+                <ul class="submenu">
+                  <li><a href="#">Consulting</a></li>
+                  <li><a href="#">Training</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </li>
+      <li>
+        <a class="caret">Settings</a>
+        <ul class="submenu">
+          <li><a href="#">Profile</a></li>
+          <li><a href="#">Security</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="content">
+    <h1>Welcome</h1>
+    <p>This is the main content area.</p>
+  </div>
+
+  <script>
+    // All carets
+    document.querySelectorAll(".caret").forEach(item => {
+      item.addEventListener("click", function (e) {
+        e.stopPropagation();
+
+        const parent = this.parentElement;
+        const siblings = parent.parentElement.children;
+
+        // Close other siblings
+        for (let sib of siblings) {
+          if (sib !== parent) {
+            sib.classList.remove("active");
+          }
+        }
+
+        // Toggle clicked one
+        parent.classList.toggle("active");
+      });
+    });
+  </script>
+
+</body>
+
+</html>
